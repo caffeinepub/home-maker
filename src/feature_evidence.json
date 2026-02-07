@@ -1,0 +1,147 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-create-the-home-maker-app-core-user-flow-allow-users-to-browse-household-essentials-groceries-vegetables-cleaning-items-add-items-to-a-cart-place-an-order-with-a-fast-checkout-and-view-order-status-tracking",
+      "featureTitle": "Create the \"Home Maker\" app core user flow: allow users to browse household essentials (groceries, vegetables, cleaning items), add items to a cart, place an order with a fast checkout, and view order status/tracking.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/catalog/ProductCard.tsx",
+        "frontend/src/components/layout/AppShell.tsx",
+        "frontend/src/hooks/useCart.ts",
+        "frontend/src/pages/CartPage.tsx",
+        "frontend/src/pages/CatalogPage.tsx",
+        "frontend/src/pages/CheckoutPage.tsx",
+        "frontend/src/pages/OrderConfirmationPage.tsx",
+        "frontend/src/pages/OrderTrackingPage.tsx",
+        "frontend/src/pages/OrdersPage.tsx",
+        "frontend/src/state/cartStore.ts"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-internet-identity-sign-in-out-ui-and-gating-users-can-browse-without-signing-in-but-must-sign-in-to-place-an-order-and-to-view-order-history-tracking-across-sessions",
+      "featureTitle": "Add Internet Identity sign-in/out UI and gating: users can browse without signing in, but must sign in to place an order and to view order history/tracking across sessions.",
+      "files": [
+        "frontend/src/components/auth/LoginButton.tsx",
+        "frontend/src/components/auth/ProfileSetupDialog.tsx",
+        "frontend/src/components/auth/RequireAuth.tsx",
+        "frontend/src/components/layout/AppShell.tsx",
+        "frontend/src/pages/CheckoutPage.tsx",
+        "frontend/src/pages/OrderTrackingPage.tsx",
+        "frontend/src/pages/OrdersPage.tsx",
+        "frontend/src/state/cartStore.ts"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-the-main-screens-and-navigation-for-the-mvp-home-catalog-category-browsing-search-product-details-optional-minimal-cart-checkout-order-confirmation-order-tracking-history",
+      "featureTitle": "Create the main screens and navigation for the MVP: Home/Catalog, Category browsing/search, Product details (optional minimal), Cart, Checkout, Order Confirmation, Order Tracking/History.",
+      "files": [
+        "frontend/src/components/layout/AppShell.tsx",
+        "frontend/src/pages/CatalogPage.tsx",
+        "frontend/src/pages/OrderConfirmationPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-seed-the-app-with-a-realistic-sample-catalog-e-g-30-60-items-covering-groceries-vegetables-dairy-snacks-beverages-and-cleaning-supplies-each-with-price-unit-size-and-an-image-placeholder-reference",
+      "featureTitle": "Seed the app with a realistic sample catalog (e.g., 30–60 items) covering groceries, vegetables, dairy, snacks, beverages, and cleaning supplies, each with price, unit/size, and an image placeholder reference.",
+      "files": [
+        "frontend/src/components/catalog/ProductCard.tsx",
+        "frontend/src/pages/CatalogPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-establish-a-coherent-distinctive-visual-theme-for-home-maker-and-apply-it-consistently-across-all-screens-colors-typography-spacing-buttons-cards-and-empty-states-avoid-blue-purple-as-primary-branding-colors",
+      "featureTitle": "Establish a coherent, distinctive visual theme for \"Home Maker\" and apply it consistently across all screens (colors, typography, spacing, buttons, cards, and empty states). Avoid blue/purple as primary branding colors.",
+      "files": [
+        "frontend/src/components/layout/AppShell.tsx",
+        "frontend/src/index.css",
+        "frontend/src/pages/CartPage.tsx",
+        "frontend/src/pages/CatalogPage.tsx",
+        "frontend/src/pages/OrdersPage.tsx",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-generate-and-include-static-image-assets-for-the-app-logo-a-simple-hero-banner-and-a-small-set-of-category-icons-and-render-them-from-the-frontend-as-static-files-under-frontend-public-assets-generated",
+      "featureTitle": "Generate and include static image assets for the app (logo, a simple hero banner, and a small set of category icons) and render them from the frontend as static files under frontend/public/assets/generated.",
+      "files": [
+        "frontend/src/components/branding/BrandLogo.tsx",
+        "frontend/src/components/catalog/CategoryIcon.tsx",
+        "frontend/src/components/layout/AppShell.tsx",
+        "frontend/src/pages/CatalogPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

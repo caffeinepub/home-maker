@@ -1,0 +1,297 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Home Maker: Quick delivery MVP (frontend)",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Implement the core user flow UI for browsing items, cart management, checkout, and order tracking using backend calls where available.",
+      "acceptanceCriteria": [
+        "Users can browse a catalog of items grouped by category.",
+        "Users can add/remove items and change quantities in the cart.",
+        "Users can place an order using a simple checkout form (name, phone, address, delivery notes).",
+        "After checkout, the app shows an order confirmation with an order ID.",
+        "Users can open an Order Tracking view that shows the current order status."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "create",
+          "description": "Create the root app component that wires routing, global layout (header/navigation), and shared providers usage (React Query already in main)."
+        },
+        {
+          "path": "frontend/src/lib/routes.tsx",
+          "operation": "create",
+          "description": "Define app routes for Catalog, Cart, Checkout, Order Confirmation, Order History, and Order Tracking, and export route helpers for navigation wiring."
+        },
+        {
+          "path": "frontend/src/components/layout/AppShell.tsx",
+          "operation": "create",
+          "description": "Create a shared layout with header navigation (Catalog, Cart, Orders), cart badge, and consistent container spacing; compose shadcn-ui primitives (do not edit files under frontend/src/components/ui). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/catalog/ProductCard.tsx",
+          "operation": "create",
+          "description": "Create a product card showing image placeholder, name, price, unit/size (derived from description or displayed as-is), and an add-to-cart control; compose shadcn-ui components. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/CatalogPage.tsx",
+          "operation": "create",
+          "description": "Implement catalog browsing with category filter + search, hero banner, and product grid; fetch products via useActor() and actor.getProductCatalog()/getProductsByCategory()."
+        },
+        {
+          "path": "frontend/src/pages/CartPage.tsx",
+          "operation": "create",
+          "description": "Implement cart view with quantity controls, remove, subtotal display, and a proceed-to-checkout action; support anonymous cart in session and authenticated cart via backend capabilities."
+        },
+        {
+          "path": "frontend/src/pages/CheckoutPage.tsx",
+          "operation": "create",
+          "description": "Implement a fast checkout form (name, phone, address, delivery notes). Require authentication before enabling order placement; on submit, save profile (if needed) and call actor.placeOrder(); store delivery notes client-side keyed by order ID for display."
+        },
+        {
+          "path": "frontend/src/pages/OrderConfirmationPage.tsx",
+          "operation": "create",
+          "description": "Show order confirmation with order ID returned from checkout and a direct link/button to the tracking/details page for that order."
+        },
+        {
+          "path": "frontend/src/pages/OrdersPage.tsx",
+          "operation": "create",
+          "description": "Implement an authenticated order history list (actor.getUserOrders()) with status, date, total, and links into order tracking."
+        },
+        {
+          "path": "frontend/src/pages/OrderTrackingPage.tsx",
+          "operation": "create",
+          "description": "Implement an order tracking/details view (actor.getOrder(orderId)) showing current status and a simple status progression timeline (no maps/GPS)."
+        },
+        {
+          "path": "frontend/src/state/cartStore.ts",
+          "operation": "create",
+          "description": "Create a cart state module that supports: anonymous session cart (in-memory/sessionStorage) and authenticated cart backed by actor.getCart()/addToCart()/removeFromCart()/clearCart(); provide helpers to sync anonymous cart into backend cart on login."
+        },
+        {
+          "path": "frontend/src/hooks/useCart.ts",
+          "operation": "create",
+          "description": "Create a React hook that exposes cart items, derived totals, and actions; internally uses useActor() and cartStore for anonymous vs authenticated behavior."
+        },
+        {
+          "path": "frontend/src/hooks/useCatalog.ts",
+          "operation": "create",
+          "description": "Create a React Query hook for catalog fetching and caching, with optional category filtering and basic error/loading state exposure."
+        },
+        {
+          "path": "frontend/src/hooks/useOrders.ts",
+          "operation": "create",
+          "description": "Create React Query hooks for fetching order list and order detail; handle authorization errors from backend traps by surfacing a friendly UI message."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Add Internet Identity sign-in/out UI, profile setup gating, and authenticated access to ordering and cross-session order history/tracking.",
+      "acceptanceCriteria": [
+        "Anonymous users can browse and build a cart.",
+        "Attempting to place an order while signed out prompts the user to sign in with Internet Identity.",
+        "Signed-in users can view a list of their past orders and open each order's tracking details.",
+        "Sign out clears any cached authenticated data in the UI (while preserving anonymous cart only if still desired for the current session)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/auth/LoginButton.tsx",
+          "operation": "create",
+          "description": "Create a login/logout button using useInternetIdentity() and React Query cache clearing on logout per the authorization component guidance. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/auth/ProfileSetupDialog.tsx",
+          "operation": "create",
+          "description": "Create a first-login profile setup dialog that calls actor.getCallerUserProfile() and actor.saveCallerUserProfile(profile) to capture user name (and optionally phone/address for faster checkout); follow the authorization component guidance to prevent modal flash. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/auth/RequireAuth.tsx",
+          "operation": "create",
+          "description": "Create a wrapper component to gate specific views/actions (Checkout, Orders, Order Tracking for history) by checking identity from useInternetIdentity(); render a sign-in prompt when unauthenticated. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/CheckoutPage.tsx",
+          "operation": "modify",
+          "description": "Integrate authentication gating: if signed out, show a sign-in prompt and disable order placement; if signed in, ensure profile exists (open ProfileSetupDialog if missing) before calling placeOrder()."
+        },
+        {
+          "path": "frontend/src/pages/OrdersPage.tsx",
+          "operation": "modify",
+          "description": "Gate the orders list behind RequireAuth and show a clear signed-out state that prompts Internet Identity login."
+        },
+        {
+          "path": "frontend/src/pages/OrderTrackingPage.tsx",
+          "operation": "modify",
+          "description": "Gate tracking for historic orders behind RequireAuth; ensure signed-out users cannot access cross-session tracking."
+        },
+        {
+          "path": "frontend/src/state/cartStore.ts",
+          "operation": "modify",
+          "description": "Preserve anonymous cart within the current session when signing out; clear authenticated cart cache and any user-related cached data; support merging anonymous cart into backend cart after successful login."
+        },
+        {
+          "path": "frontend/src/components/layout/AppShell.tsx",
+          "operation": "modify",
+          "description": "Add LoginButton to the header and display the user name from the saved profile (avoid showing principal IDs) using actor.getCallerUserProfile(); follow authorization component UI guidance. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Create the MVP screens and navigation: Catalog, Category/search browsing, optional product details, Cart, Checkout, Order Confirmation, Orders/Tracking.",
+      "acceptanceCriteria": [
+        "App has clear navigation between Catalog, Cart, and Orders.",
+        "Catalog supports basic search and category filtering.",
+        "Cart and Checkout are accessible and functional end-to-end.",
+        "Order confirmation links directly to the tracking/details page for that order."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/lib/routes.tsx",
+          "operation": "modify",
+          "description": "Add/confirm route definitions for: Catalog (home), Cart, Checkout, Orders, Order Confirmation (with orderId), and Order Tracking (with orderId); ensure all pages are reachable via navigation."
+        },
+        {
+          "path": "frontend/src/components/layout/AppShell.tsx",
+          "operation": "modify",
+          "description": "Wire primary navigation links (Catalog, Cart with count, Orders) and ensure the header works across all screens; compose shadcn-ui navigation primitives where appropriate. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/ProductPage.tsx",
+          "operation": "create",
+          "description": "Implement an optional minimal product details page that fetches a product by id (actor.getProductById) and offers add-to-cart; keep minimal and link from catalog cards."
+        },
+        {
+          "path": "frontend/src/pages/CatalogPage.tsx",
+          "operation": "modify",
+          "description": "Add category filtering UI with icons, plus search input that filters the already-fetched catalog client-side for fast responsiveness."
+        },
+        {
+          "path": "frontend/src/pages/OrderConfirmationPage.tsx",
+          "operation": "modify",
+          "description": "Ensure confirmation page links directly to the order tracking/details route for the created order."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Display a realistic seeded catalog (30–60 items, 6+ categories) with name, price, unit/size, and image placeholder references.",
+      "acceptanceCriteria": [
+        "Catalog loads quickly and displays item name, price, unit/size, and category.",
+        "At least 6 categories exist with multiple items each.",
+        "Catalog seeding works on a fresh deploy without manual setup."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useCatalog.ts",
+          "operation": "modify",
+          "description": "Ensure catalog fetching uses React Query caching and renders quickly with loading skeleton/placeholder states; rely on backend-provided seeded catalog and show category labels consistently."
+        },
+        {
+          "path": "frontend/src/pages/CatalogPage.tsx",
+          "operation": "modify",
+          "description": "Render the full catalog list grouped or filterable by category; show each item's name, price, category, and the provided imageUrl (fallback to a local placeholder if missing)."
+        },
+        {
+          "path": "frontend/src/components/catalog/ProductCard.tsx",
+          "operation": "modify",
+          "description": "Display product image (using product.imageUrl when present), name, and formatted price; include a clear unit/size line (use product.description or a parsed variant if appropriate)."
+        },
+        {
+          "path": "frontend/public/assets/generated/catalog-item-placeholder.dim_512x512.png",
+          "operation": "create",
+          "description": "Add a static placeholder image used when product.imageUrl is empty/invalid (frontend-only fallback)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Apply a cohesive, accessible visual theme for Home Maker across screens, avoiding blue/purple as primary branding colors.",
+      "acceptanceCriteria": [
+        "A consistent design system is evident across the app (buttons, inputs, cards, headers).",
+        "Theme uses a non-blue, non-purple primary branding color and remains accessible (contrast is reasonable).",
+        "Empty/loading/error states are styled and readable."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "create",
+          "description": "Create global styles and Tailwind CSS variables for the theme (e.g., warm earthy primary such as terracotta/olive), typography, and base spacing; ensure non-blue/non-purple primary and reasonable contrast."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Adjust Tailwind theme extensions only as needed to support the Home Maker design tokens (keeping the CSS-variable-based color system intact)."
+        },
+        {
+          "path": "frontend/src/components/layout/AppShell.tsx",
+          "operation": "modify",
+          "description": "Apply consistent header, button, and card styling via composition of shadcn-ui components and theme tokens; include styled empty/loading/error states in common layout areas. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/CatalogPage.tsx",
+          "operation": "modify",
+          "description": "Add styled empty/loading/error states for catalog and search results using the global theme and composed shadcn-ui components. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/CartPage.tsx",
+          "operation": "modify",
+          "description": "Add styled empty/loading/error states and consistent card/list presentation for cart items using composed shadcn-ui components. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/OrdersPage.tsx",
+          "operation": "modify",
+          "description": "Add styled empty/loading/error states for the order list and clear, readable status badges using composed shadcn-ui components. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Include generated static images (logo, hero banner, category icons) and render them in the UI from frontend/public/assets/generated.",
+      "acceptanceCriteria": [
+        "Generated images exist in frontend/public/assets/generated with the specified filenames.",
+        "The app uses the logo in the header/login area and uses the hero banner on the main catalog page.",
+        "Category icons appear alongside category filters/tiles where categories are shown."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/public/assets/generated/home-maker-logo.dim_512x512.png",
+          "operation": "create",
+          "description": "Add the generated logo image asset at frontend/public/assets/generated/home-maker-logo.dim_512x512.png."
+        },
+        {
+          "path": "frontend/public/assets/generated/home-maker-hero.dim_1600x600.png",
+          "operation": "create",
+          "description": "Add the generated hero banner image asset at frontend/public/assets/generated/home-maker-hero.dim_1600x600.png."
+        },
+        {
+          "path": "frontend/public/assets/generated/home-maker-category-icons.dim_256x256.png",
+          "operation": "create",
+          "description": "Add the generated category icons sprite/image asset at frontend/public/assets/generated/home-maker-category-icons.dim_256x256.png."
+        },
+        {
+          "path": "frontend/src/components/branding/BrandLogo.tsx",
+          "operation": "create",
+          "description": "Create a small branding component that renders the static logo from frontend/public/assets/generated/home-maker-logo.dim_512x512.png and provides consistent sizing/alt text."
+        },
+        {
+          "path": "frontend/src/components/catalog/CategoryIcon.tsx",
+          "operation": "create",
+          "description": "Create a component that maps ProductCategory values to the appropriate icon rendering sourced from frontend/public/assets/generated/home-maker-category-icons.dim_256x256.png."
+        },
+        {
+          "path": "frontend/src/components/layout/AppShell.tsx",
+          "operation": "modify",
+          "description": "Render the BrandLogo in the header and ensure it appears alongside the login area as required."
+        },
+        {
+          "path": "frontend/src/pages/CatalogPage.tsx",
+          "operation": "modify",
+          "description": "Render the hero banner image from frontend/public/assets/generated/home-maker-hero.dim_1600x600.png and show category icons (via CategoryIcon) alongside category filters/tiles."
+        }
+      ]
+    }
+  ]
+}

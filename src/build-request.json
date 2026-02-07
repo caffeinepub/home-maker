@@ -1,0 +1,169 @@
+{
+  "kind": "build_request",
+  "title": "Home Maker: Zepto-style quick delivery app for homemakers",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create the \"Home Maker\" app core user flow: allow users to browse household essentials (groceries, vegetables, cleaning items), add items to a cart, place an order with a fast checkout, and view order status/tracking.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2",
+          "msg-3",
+          "msg-9"
+        ],
+        "quotes": [
+          "You can make app for home maker",
+          "Ex :-zepto,",
+          "Name is home maker"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Users can browse a catalog of items grouped by category.",
+        "Users can add/remove items and change quantities in the cart.",
+        "Users can place an order using a simple checkout form (name, phone, address, delivery notes).",
+        "After checkout, the app shows an order confirmation with an order ID.",
+        "Users can open an Order Tracking view that shows the current order status."
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Implement backend data models and persistence for catalog items and user orders in the single Motoko actor, including order status progression suitable for a quick-delivery experience.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2",
+          "msg-3"
+        ],
+        "quotes": [
+          "You can make app for home maker",
+          "Ex :-zepto,"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend exposes query/update methods to fetch the catalog and create/read orders.",
+        "Orders are persisted per authenticated user (Principal) when logged in; if not logged in, orders are stored for the current session in the frontend only.",
+        "Each order includes items, totals, delivery address fields, created timestamp, and a status value (e.g., Placed, Confirmed, Packing, Out for delivery, Delivered)."
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Add Internet Identity sign-in/out UI and gating: users can browse without signing in, but must sign in to place an order and to view order history/tracking across sessions.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2",
+          "msg-12"
+        ],
+        "quotes": [
+          "You can make app for home maker",
+          "Yes"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Anonymous users can browse and build a cart.",
+        "Attempting to place an order while signed out prompts the user to sign in with Internet Identity.",
+        "Signed-in users can view a list of their past orders and open each order's tracking details.",
+        "Sign out clears any cached authenticated data in the UI (while preserving anonymous cart only if still desired for the current session)."
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Create the main screens and navigation for the MVP: Home/Catalog, Category browsing/search, Product details (optional minimal), Cart, Checkout, Order Confirmation, Order Tracking/History.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2",
+          "msg-3"
+        ],
+        "quotes": [
+          "You can make app for home maker",
+          "Ex :-zepto,"
+        ]
+      },
+      "acceptanceCriteria": [
+        "App has clear navigation between Catalog, Cart, and Orders.",
+        "Catalog supports basic search and category filtering.",
+        "Cart and Checkout are accessible and functional end-to-end.",
+        "Order confirmation links directly to the tracking/details page for that order."
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Seed the app with a realistic sample catalog (e.g., 30–60 items) covering groceries, vegetables, dairy, snacks, beverages, and cleaning supplies, each with price, unit/size, and an image placeholder reference.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-3"
+        ],
+        "quotes": [
+          "Ex :-zepto,"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Catalog loads quickly and displays item name, price, unit/size, and category.",
+        "At least 6 categories exist with multiple items each.",
+        "Catalog seeding works on a fresh deploy without manual setup."
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Establish a coherent, distinctive visual theme for \"Home Maker\" and apply it consistently across all screens (colors, typography, spacing, buttons, cards, and empty states). Avoid blue/purple as primary branding colors.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-9"
+        ],
+        "quotes": [
+          "Name is home maker"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A consistent design system is evident across the app (buttons, inputs, cards, headers).",
+        "Theme uses a non-blue, non-purple primary branding color and remains accessible (contrast is reasonable).",
+        "Empty/loading/error states are styled and readable."
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Generate and include static image assets for the app (logo, a simple hero banner, and a small set of category icons) and render them from the frontend as static files under frontend/public/assets/generated.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2",
+          "msg-9"
+        ],
+        "quotes": [
+          "You can make app for home maker",
+          "Name is home maker"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Generated images exist in frontend/public/assets/generated with the specified filenames.",
+        "The app uses the logo in the header/login area and uses the hero banner on the main catalog page.",
+        "Category icons appear alongside category filters/tiles where categories are shown."
+      ]
+    }
+  ],
+  "constraints": [
+    "Backend must remain a single Motoko actor (all logic in backend/main.mo).",
+    "Do not edit files under frontend/src/components/ui (compose them instead).",
+    "Do not edit frontend/src/hooks/useInternetIdentity.ts or frontend/src/hooks/useActor.ts (integrate via their public APIs only).",
+    "Use English for all user-facing UI text."
+  ],
+  "nonGoals": [
+    "Implementing real-time delivery tracking with maps/GPS.",
+    "Integrations with third-party delivery providers, SMS, email, or push notifications.",
+    "Payments processing (keep checkout as a simple form without payment integration).",
+    "Admin portal for managing catalog/inventory (seeded catalog only for MVP)."
+  ],
+  "imageRequirements": {
+    "required": [
+      "Minimal modern logo mark with house + basket motif, warm earthy palette (home-maker-logo.dim_512x512.png)",
+      "Wide hero banner illustration showing groceries and household essentials on a kitchen counter, clean flat style (home-maker-hero.dim_1600x600.png)",
+      "Set of 6 flat category icons: Vegetables, Groceries, Dairy, Snacks, Beverages, Cleaning (home-maker-category-icons.dim_256x256.png)"
+    ],
+    "edits": []
+  }
+}

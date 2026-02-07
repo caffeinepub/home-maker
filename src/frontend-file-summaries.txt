@@ -1,0 +1,20 @@
+{
+  "frontend/src/index.css": "Global styles with warm terracotta/olive OKLCH color palette for the Home Maker theme, avoiding blue/purple colors and providing both light and dark mode support.",
+  "frontend/src/App.tsx": "Root application component that sets up TanStack Router with all routes (catalog, cart, checkout, orders, tracking), wraps the app with ThemeProvider, and renders the Toaster for notifications.",
+  "frontend/src/components/layout/AppShell.tsx": "Main layout component with sticky header containing logo, navigation (Home, Orders), cart badge with item count, login button, user greeting, and footer with attribution; wraps all pages with Outlet and handles profile setup dialog.",
+  "frontend/src/components/branding/BrandLogo.tsx": "Simple branding component that displays the Home Maker logo image and text with consistent styling.",
+  "frontend/src/components/catalog/CategoryIcon.tsx": "Component that maps ProductCategory enum values to corresponding Lucide icons (ShoppingBasket, Carrot, Milk, Cookie, Coffee, Sparkles).",
+  "frontend/src/components/catalog/ProductCard.tsx": "Product card component displaying product image, name, description, price, category badge, and add-to-cart controls with quantity adjustment buttons.",
+  "frontend/src/components/auth/LoginButton.tsx": "Authentication button that handles Internet Identity login/logout with loading states and clears React Query cache on logout.",
+  "frontend/src/components/auth/ProfileSetupDialog.tsx": "Modal dialog for first-time user profile setup, collecting name (required), email, phone, and delivery address with form validation.",
+  "frontend/src/components/auth/RequireAuth.tsx": "Higher-order component that gates content behind authentication, showing a sign-in prompt with Internet Identity login button for unauthenticated users.",
+  "frontend/src/pages/CatalogPage.tsx": "Main catalog page with hero banner, search bar, category filters, and responsive product grid; supports client-side filtering by category and search query with empty states.",
+  "frontend/src/pages/CartPage.tsx": "Shopping cart page displaying cart items with quantity controls, remove buttons, order summary with totals, and checkout button; shows empty state when cart is empty.",
+  "frontend/src/pages/CheckoutPage.tsx": "Checkout page wrapped in RequireAuth that displays delivery information from user profile, order items summary, delivery notes input, and place order button with loading state.",
+  "frontend/src/pages/OrderConfirmationPage.tsx": "Order confirmation page showing success message, order ID, next steps information, and action buttons to track order or continue shopping.",
+  "frontend/src/pages/OrdersPage.tsx": "Order history page wrapped in RequireAuth displaying list of user orders with status badges, dates, item counts, totals, and links to order tracking; shows empty state for new users.",
+  "frontend/src/pages/OrderTrackingPage.tsx": "Order tracking page wrapped in RequireAuth showing order details, status timeline with visual progress indicators, order items list, delivery notes, and total amount.",
+  "frontend/src/hooks/useQueries.ts": "React Query hooks for all backend operations including product catalog fetching, user profile management, order placement, and order retrieval with proper caching and invalidation.",
+  "frontend/src/hooks/useCart.ts": "Custom hook managing cart state for both authenticated (backend) and anonymous (local) users, providing unified interface for add/remove/update operations and calculating totals.",
+  "frontend/src/state/cartStore.ts": "Zustand store with persistence for anonymous cart management, storing cart items in localStorage and providing actions for cart operations before user authentication."
+}
